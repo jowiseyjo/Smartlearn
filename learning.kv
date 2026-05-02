@@ -1,0 +1,311 @@
+#:import dp kivy.metrics.dp
+#:import Window kivy.core.window.Window
+
+
+# ================= START SCREEN =================
+<StartScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(15)
+
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.6, 0.9, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Image:
+            source: "icon.png"
+            size_hint_y: None
+            height: dp(160)
+
+        Label:
+            text: "🎓 SmartLearn CBT"
+            font_size: "22sp"
+            color: 1,1,1,1
+            size_hint_y: None
+            height: dp(40)
+
+        TextInput:
+            id: name_input
+            hint_text: "Enter your name"
+            size_hint_y: None
+            height: dp(50)
+
+        Label:
+            id: info
+            color: 1,0,0,1
+            size_hint_y: None
+            height: dp(25)
+
+        Button:
+            text: "Start Learning"
+            size_hint_y: None
+            height: dp(55)
+            on_press: root.start_app()
+
+
+# ================= TOPIC SCREEN =================
+<TopicScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(10)
+        spacing: dp(10)
+
+        Label:
+            text: "📚 Select Topic"
+            size_hint_y: None
+            height: dp(45)
+            font_size: "20sp"
+
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+
+            BoxLayout:
+                id: topic_box
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: dp(10)
+                padding: dp(10)
+
+        Label:
+            text: "Developed by: Johnson E. Iyen"
+            size_hint_y: None
+            height: dp(25)
+
+
+# ================= LESSON SCREEN =================
+<LessonScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(10)
+        spacing: dp(8)
+
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.97, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "📘 SmartLearn Lesson"
+            size_hint_y: None
+            height: dp(40)
+            font_size: "20sp"
+            color: 0,0,0,1
+
+        ProgressBar:
+            id: progress
+            size_hint_y: None
+            height: dp(15)
+
+        Label:
+            id: progress_label
+            size_hint_y: None
+            height: dp(25)
+            color: 0,0,0,1
+
+        Label:
+            id: question_label
+            text: ""
+            halign: "center"
+            valign: "middle"
+            text_size: self.width - dp(20), None
+            size_hint_y: None
+            height: self.texture_size[1] + dp(30)
+            color: 0,0,0,1
+
+        Label:
+            id: feedback
+            size_hint_y: None
+            height: dp(25)
+            color: 0,0.5,0,1
+
+        ScrollView:
+            size_hint_y: None
+            height: dp(120)
+
+            Label:
+                id: explanation
+                text: ""
+                halign: "center"
+                valign: "middle"
+                text_size: self.width - dp(20), None
+                size_hint_y: None
+                height: max(self.texture_size[1] + dp(20), dp(100))
+                color: 0.2,0.2,0.2,1
+
+        Button:
+            id: opt1
+            size_hint_y: None
+            height: dp(55)
+            on_press: root.check_answer(self.text)
+
+        Button:
+            id: opt2
+            size_hint_y: None
+            height: dp(55)
+            on_press: root.check_answer(self.text)
+
+        Button:
+            id: opt3
+            size_hint_y: None
+            height: dp(55)
+            on_press: root.check_answer(self.text)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(55)
+            spacing: dp(5)
+
+            Button:
+                text: "Home"
+                on_press: root.go_home()
+
+            Button:
+                text: "Next"
+                on_press: root.next_question()
+
+            Button:
+                text: "Submit"
+                on_press: root.submit_test()
+
+            Button:
+                text: "History"
+                on_press: root.go_history()
+
+            Button:
+                text: "Quit"
+                on_press: app.stop()
+
+
+# ================= END SCREEN =================
+<EndScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(20)
+        spacing: dp(15)
+
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.1, 0.25, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "🎉 TEST COMPLETED 🎉"
+            size_hint_y: None
+            height: dp(60)
+            font_size: "22sp"
+            color: 1,1,1,1
+
+        Label:
+            id: result
+            font_size: "20sp"
+            color: 1,1,1,1
+
+        Label:
+            text: "Great Effort!"
+            font_size: "16sp"
+            color: 1,1,1,1
+
+        Button:
+            text: "🏠 Back to Home"
+            size_hint_y: None
+            height: dp(55)
+            on_press: app.root.current = "start"
+
+        Button:
+            text: "📊 View History"
+            size_hint_y: None
+            height: dp(55)
+            on_press: root.go_history()
+
+
+# ================= HISTORY SCREEN =================
+<HistoryScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: 0.1, 0.6, 0.9, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "📊 Score History"
+            size_hint_y: None
+            height: dp(40)
+
+        ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+
+            Label:
+                id: history
+                text: ""
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width - dp(20), None
+                halign: "left"
+                valign: "top"
+
+        Button:
+            text: "Back"
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = "start"
+
+
+# ================= ACTIVATION SCREEN =================
+<ActivationScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(15)
+        spacing: dp(10)
+
+        canvas.before:
+            Color:
+                rgba: 0.95, 0.95, 0.95, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            id: info
+            text: ""
+            text_size: self.width - dp(20), None
+            color: 0,0,0,1
+
+        TextInput:
+            id: code_input
+            hint_text: "Enter Activation Code"
+            size_hint_y: None
+            height: dp(50)
+
+        Label:
+            id: msg
+            size_hint_y: None
+            height: dp(25)
+            color: 1,0,0,1
+
+        Button:
+            text: "Activate"
+            size_hint_y: None
+            height: dp(55)
+            on_press: root.activate_app()
+
+        Button:
+            text: "Back"
+            size_hint_y: None
+            height: dp(50)
+            on_press: app.root.current = "topic"
